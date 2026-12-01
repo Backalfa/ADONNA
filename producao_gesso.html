@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cálculo de Gesso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #f6f3ef;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        .item {
+            margin-bottom: 15px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            color: #333;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #a67c52;
+        }
+
+        input[readonly] {
+            background: #f5f5f5;
+        }
+
+        .resultado {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .resultado-principal {
+            font-size: 21px;
+            font-weight: 600;
+        }
+
+        .nota {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .back {
+            background: #444;
+            color: white;
+        }
+
+        .resultados-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 380px) {
+            .resultados-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>🧱 Cálculo de Gesso</h1>
+
+        <section class="card">
+            <h2>📐 Volume da peça</h2>
+
+            <div class="item">
+                <label for="volume">Volume da peça (ml)</label>
+                <input type="number" id="volume" min="0" step="0.1" inputmode="decimal" placeholder="Ex: 300" />
+            </div>
+
+            <div class="item">
+                <label for="pecas">Número de peças</label>
+                <input type="number" id="pecas" min="1" step="1" value="1" inputmode="numeric" disabled />
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>⚙️ Parâmetros da mistura</h2>
+
+            <div class="item">
+                <label for="fator">Fator de volume (g/ml)</label>
+                <input type="number" id="fator" value="1.56" step="0.01" min="0" disabled />
+            </div>
+
+            <div class="item">
+                <label for="proporcao">Proporção em peso (pó : água)</label>
+                <input type="number" id="proporcao" value="2.5" step="0.1" min="0.1" disabled />
+            </div>
+
+            <div class="item">
+                <label for="margem">Margem adicional (%)</label>
+                <input type="number" id="margem" value="5" step="0.1" min="0" disabled />
+            </div>
+
+            <p class="nota">A margem é aplicada à quantidade total da mistura, para compensar perdas durante a preparação.</p>
+        </section>
+
+        <section class="card">
+            <h2>⚖️ Quantidades por peça</h2>
+
+            <div class="item">
+                <label for="misturaUnit">Mistura total (g)</label>
+                <input type="text" id="misturaUnit" class="resultado" value="0,00 g" readonly />
+            </div>
+
+            <div class="resultados-grid">
+                <div class="item">
+                    <label for="poUnit">Pó de gesso (g)</label>
+                    <input type="text" id="poUnit" class="resultado resultado-principal" value="0,00 g" readonly />
+                </div>
+
+                <div class="item">
+                    <label for="aguaUnit">Água (g/ml)</label>
+                    <input type="text" id="aguaUnit" class="resultado resultado-principal" value="0,00 g" readonly />
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🧮 A fórmula, sem segredos</h2>
+            <p class="nota">
+                Mistura fresca = volume × fator × peças × (1 + margem/100).<br />
+                Água = mistura ÷ (proporção + 1).<br />
+                Pó = mistura − água.
+            </p>
+            <p class="nota">
+                Referência: ensaio Lunae — 70 g de pó / 45 ml de água, com o recipiente descontado. Fator de volume arredondado.
+            </p>
+        </section>
+
+        <section class="card">
+            <button class="btn back" type="button" onclick="history.back()">← Voltar</button>
+        </section>
+    </main>
+
+    <script>
+        const volume = document.getElementById("volume");
+        const pecas = document.getElementById("pecas");
+        const fator = document.getElementById("fator");
+        const proporcao = document.getElementById("proporcao");
+        const margem = document.getElementById("margem");
+
+        const camposResultado = [
+            "misturaUnit", "poUnit", "aguaUnit",
+            "misturaTotal", "poTotal", "aguaTotal"
+        ];
+
+        function numero(campo) {
+            // Aceita tanto ponto como vírgula decimal.
+            return parseFloat(String(campo.value).replace(",", ".")) || 0;
+        }
+
+        function formatar(valor) {
+            return valor.toLocaleString("pt-PT", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + " g";
+        }
+
+        function limparResultados() {
+            camposResultado.forEach(id => {
+                document.getElementById(id).value = "0,00 g";
+            });
+        }
+
+        function calcular() {
+            const volumeValor = numero(volume);
+            const pecasValor = Math.max(0, Math.floor(numero(pecas)));
+            const fatorValor = numero(fator);
+            const proporcaoValor = numero(proporcao);
+            const margemValor = numero(margem);
+
+            if (
+                volumeValor <= 0 ||
+                pecasValor <= 0 ||
+                fatorValor <= 0 ||
+                proporcaoValor <= 0 ||
+                margemValor < 0
+            ) {
+                limparResultados();
+                return;
+            }
+
+            // Quantidade de mistura com margem, por peça.
+            const misturaPorPeca = volumeValor * fatorValor * (1 + margemValor / 100);
+            const aguaPorPeca = misturaPorPeca / (proporcaoValor + 1);
+            const poPorPeca = misturaPorPeca - aguaPorPeca;
+
+            // Quantidades para todas as peças.
+            const misturaLote = misturaPorPeca * pecasValor;
+            const aguaLote = aguaPorPeca * pecasValor;
+            const poLote = poPorPeca * pecasValor;
+
+            document.getElementById("misturaUnit").value = formatar(misturaPorPeca);
+            document.getElementById("poUnit").value = formatar(poPorPeca);
+            document.getElementById("aguaUnit").value = formatar(aguaPorPeca);
+
+            document.getElementById("misturaTotal").value = formatar(misturaLote);
+            document.getElementById("poTotal").value = formatar(poLote);
+            document.getElementById("aguaTotal").value = formatar(aguaLote);
+        }
+
+        [volume, pecas, fator, proporcao, margem].forEach(campo => {
+            campo.addEventListener("input", calcular);
+        });
+
+        calcular();
+    </script>
+</body>
+</html>
