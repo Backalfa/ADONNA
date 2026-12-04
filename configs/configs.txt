@@ -3,7 +3,9 @@
         "moldes": 8.32,
         "copos": 5.25,
         "corante": 0.2213,
-        "aroma": 25.11
+        "aroma": 25.11,
+        "consumoCorante": 0.02,
+        "consumoAroma": 0.02
     },
 
     "flowerBoxes": {
