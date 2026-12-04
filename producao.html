@@ -238,8 +238,7 @@ button{
 
 <script type="module">
 
-import { obterConfig } from "../js/config.js";
-
+const { obterConfig } = await import("../js/config.js");
 
 /* ========================================
    CONFIGURAÇÕES
@@ -560,7 +559,17 @@ document.getElementById("btnVoltar").addEventListener(
    INICIAR
 ======================================== */
 
-await carregarConfiguracoes();
+try {
+
+    await carregarConfiguracoes();
+
+} catch (erro) {
+
+    console.error("Erro ao carregar configurações:", erro);
+
+    alert("Não foi possível carregar as configurações. Verifica o caminho do config.js.");
+
+}
 
 </script>
 
