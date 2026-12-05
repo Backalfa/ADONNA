@@ -184,6 +184,8 @@ button{
 
     <div class="result" id="resultado">Total: € 0.00</div>
 
+    <div class="result" id="resultado65">65% € 0.00</div>
+
     <div class="small" id="detalhe">Escolhe os materiais e calcula</div>
 
 </div>
@@ -232,8 +234,13 @@ function calcularTotal(){
 
     total *= 1.25;
 
+    total65 = total * 1.65;
+
     document.getElementById("resultado").innerText =
         "Total: € " + total.toFixed(2);
+
+    document.getElementById("resultado65").innerText =
+        "Total (65%): € " + total65.toFixed(2);
 }
 
 /* ================= CERA ================= */

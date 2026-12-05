@@ -1,7 +1,7 @@
 {
     "cera": {
-        "moldes": 14.5,
-        "copos": 8,
+        "moldes": 10,
+        "copos": 10,
         "corante": 0.2213,
         "aroma": 25.11,
         "consumoCorante": 0.02,
