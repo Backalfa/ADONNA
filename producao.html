@@ -232,6 +232,7 @@
         </div>
 
 
+
         <script type="module">
 
             import { obterConfig } from "./js/config.js";
@@ -243,6 +244,7 @@
             const chkCera = document.getElementById("chkCera");
             const chkJes = document.getElementById("chkJes");
             const chkGesso = document.getElementById("chkGesso");
+            const chkenviar = document.getElementById("chkenviar");
 
             const qCera = document.getElementById("qCera");
             const pesoJes = document.getElementById("pesoJes");
@@ -253,10 +255,13 @@
             const precoExtras = document.getElementById("precoExtras");
             const custoEnvio = document.getElementById("custoEnvio");
 
-            const btnCalcular = document.getElementById("btnCalcular");
-
             const resultado = document.getElementById("resultado");
             const resultado65 = document.getElementById("resultado65");
+            const resultadofinal = document.getElementById("resultadofinal");
+
+            const btnCalcular = document.getElementById("btnCalcular");
+            const btnCalcularFinal = document.getElementById("btnCalcularFinal");
+            const btnEnviar = document.getElementById("btnEnviar");
 
             /* ================================= */
             /* CONFIGURAÇÕES */
@@ -309,13 +314,14 @@
 
                 final.classList.toggle(
                     "hidden",
-                    !(chkCera.checked || chkJes.checked || chkGesso.checked)
+                    !(chkCera?.checked || chkJes?.checked || chkGesso?.checked)
                 );
             }
 
             chkCera?.addEventListener("change", () => toggleBox(chkCera, "boxCera"));
             chkJes?.addEventListener("change", () => toggleBox(chkJes, "boxJes"));
             chkGesso?.addEventListener("change", () => toggleBox(chkGesso, "boxGesso"));
+
             chkenviar?.addEventListener("change", () => toggleBox(chkenviar, "boxenviar"));
 
             /* ================================= */
@@ -327,30 +333,35 @@
             function calcularTotal() {
 
                 if (!configuracoesCarregadas) {
-                    alert("As configurações ainda estão a carregar.");
+                    alert("As configurações ainda não foram carregadas.");
                     return;
                 }
 
                 let total = 0;
 
-                if (chkCera.checked) total += calcCera();
+                if (chkCera?.checked) total += calcCera();
 
-                if (chkJes.checked) total += calcJesmonite();
+                if (chkJes?.checked) total += calcJesmonite();
 
-                if (chkGesso.checked) total += calcGesso();
+                if (chkGesso?.checked) total += calcGesso();
 
                 total += getFinal();
 
                 // Margem de trabalho
                 total *= (1 + configMargemTrabalho / 100);
 
-                // Margem de lucro
+                // Margem de lucro configurada
                 const total65 = total * (1 + configMargemLucro / 100);
 
                 resultado.innerText = "Total: € " + total.toFixed(2);
 
                 resultado65.innerText =
                     "Total (" + configMargemLucro + "%): € " + total65.toFixed(2);
+
+                // Limpar resultado final anterior
+                if (resultadofinal) {
+                    resultadofinal.innerText = "Total: € 0.00";
+                }
             }
 
             /* ================================= */
@@ -359,9 +370,11 @@
 
             function calcCera() {
 
-                const q = parseFloat(qCera.value) || 0;
+                const q = parseFloat(qCera?.value) || 0;
 
-                const tipo = document.querySelector("input[name='tipoCera']:checked");
+                const tipo = document.querySelector(
+                    "input[name='tipoCera']:checked"
+                );
 
                 let total = 0;
 
@@ -375,7 +388,9 @@
 
                 }
 
-                const cor = document.querySelector("input[name='coranteCera']:checked");
+                const cor = document.querySelector(
+                    "input[name='coranteCera']:checked"
+                );
 
                 if (cor && cor.value === "sim") {
 
@@ -394,7 +409,7 @@
 
             function calcJesmonite() {
 
-                const peso = parseFloat(pesoJes.value) || 0;
+                const peso = parseFloat(pesoJes?.value) || 0;
 
                 return (
 
@@ -413,11 +428,13 @@
 
             function calcGesso() {
 
-                const peso = parseFloat(pesoGesso.value) || 0;
+                const peso = parseFloat(pesoGesso?.value) || 0;
 
                 let total = peso * configGprecoBase;
 
-                const cor = document.querySelector("input[name='coranteGesso']:checked");
+                const cor = document.querySelector(
+                    "input[name='coranteGesso']:checked"
+                );
 
                 if (cor && cor.value === "sim") {
 
@@ -436,13 +453,13 @@
 
                 return (
 
-                    (parseFloat(precoRecipiente.value) || 0) +
+                    (parseFloat(precoRecipiente?.value) || 0) +
 
-                    (parseFloat(precoCaixa.value) || 0) +
+                    (parseFloat(precoCaixa?.value) || 0) +
 
-                    (parseFloat(precoExtras.value) || 0) +
+                    (parseFloat(precoExtras?.value) || 0) +
 
-                    (parseFloat(custoEnvio.value) || 0)
+                    (parseFloat(custoEnvio?.value) || 0)
 
                 );
             }
@@ -451,47 +468,50 @@
             /* CALCULAR MARGEM FINAL */
             /* ================================= */
 
-            const btnCalcularFinal = document.getElementById("btnCalcularFinal");
-
-            btnCalcularFinal.addEventListener("click", calcularMargemFinal);
+            btnCalcularFinal?.addEventListener("click", calcularMargemFinal);
 
             function calcularMargemFinal() {
 
-                // Obter o valor do resultado original
-                const textoResultado = document.getElementById("resultado").innerText;
+                const textoResultado = resultado?.innerText || "";
 
-                // Extrair o valor numérico
                 const valorOriginal = parseFloat(
                     textoResultado.replace(",", ".").replace(/[^\d.-]/g, "")
                 ) || 0;
 
-                // Obter margem introduzida
-                const margem = parseFloat(document.getElementById("margemfinal").value) || 0;
+                const margem = parseFloat(
+                    document.getElementById("margemfinal")?.value
+                );
 
-                // Aplicar margem
+                if (valorOriginal <= 0) {
+                    alert("Primeiro tens de calcular o custo do produto.");
+                    return;
+                }
+
+                if (!Number.isFinite(margem) || margem < 0) {
+                    alert("Introduz uma margem de lucro válida.");
+                    return;
+                }
+
                 const totalFinal = valorOriginal * (1 + margem / 100);
 
-                // Mostrar resultado
-                document.getElementById("resultadofinal").innerText =
+                resultadofinal.innerText =
                     "Total: € " + totalFinal.toFixed(2);
-            }
 
+            }
 
             /* ================================= */
             /* ENVIAR PARA WHATSAPP */
             /* ================================= */
 
-            const btnEnviar = document.getElementById("btnEnviar");
-
-            btnEnviar.addEventListener("click", enviarWhatsApp);
+            btnEnviar?.addEventListener("click", enviarWhatsApp);
 
             function enviarWhatsApp() {
 
                 // Nome do produto
-                const nome = document.getElementById("nomeproduto").value.trim();
+                const nome = document.getElementById("nomeproduto")?.value.trim();
 
                 // Resultado final
-                const textoResultado = document.getElementById("resultadofinal").innerText;
+                const textoResultado = resultadofinal?.innerText || "";
 
                 const valor = parseFloat(
                     textoResultado.replace(",", ".").replace(/[^\d.-]/g, "")
@@ -499,8 +519,8 @@
 
                 // Margem de lucro
                 const margem = parseFloat(
-                    document.getElementById("margemfinal").value
-                ) || 0;
+                    document.getElementById("margemfinal")?.value
+                );
 
                 // Validar nome
                 if (!nome) {
@@ -514,24 +534,30 @@
                     return;
                 }
 
+                if (!Number.isFinite(margem) || margem < 0) {
+                    alert("Introduz uma margem de lucro válida.");
+                    return;
+                }
+
                 // Construir mensagem
                 const mensagem =
+                    "Olá! Tenho um novo cálculo de produto:\n\n" +
                     "Produto: " + nome + "\n" +
                     "Valor final: " + valor.toFixed(2) + " €\n" +
                     "Margem de lucro: " + margem + "%";
 
-                // Criar link WhatsApp
+                // Link WhatsApp
                 const telefone = "351968478386";
 
-                const link = "https://api.whatsapp.com/send?phone=" +
+                const link =
+                    "https://api.whatsapp.com/send?phone=" +
                     telefone +
                     "&text=" +
                     encodeURIComponent(mensagem);
 
-                // Abrir WhatsApp
                 window.open(link, "_blank");
-            }
 
+            }
 
             /* ================================= */
             /* CARREGAR CONFIGURAÇÕES */
@@ -542,43 +568,77 @@
                 try {
 
                     // CERA
-                    configCmoldes = Number(await obterConfig("cera.moldes")) || 0;
-                    configCcopos = Number(await obterConfig("cera.copos")) || 0;
-                    configCcorante = Number(await obterConfig("cera.corante")) || 0;
-                    configCaroma = Number(await obterConfig("cera.aroma")) || 0;
-                    configCconsumoCorante = Number(await obterConfig("cera.consumoCorante")) || 0;
-                    configCconsumoAroma = Number(await obterConfig("cera.consumoAroma")) || 0;
+                    configCmoldes = Number(await obterConfig("cera.moldes"));
+                    configCcopos = Number(await obterConfig("cera.copos"));
+                    configCcorante = Number(await obterConfig("cera.corante"));
+                    configCaroma = Number(await obterConfig("cera.aroma"));
+                    configCconsumoCorante = Number(await obterConfig("cera.consumoCorante"));
+                    configCconsumoAroma = Number(await obterConfig("cera.consumoAroma"));
 
                     // GESSO
-                    configGcorante = Number(await obterConfig("gesso.corante")) || 0;
-                    configGconsumoCorante = Number(await obterConfig("gesso.consumoCorante")) || 0;
-                    configGprecoBase = Number(await obterConfig("gesso.precoBase")) || 0;
+                    configGcorante = Number(await obterConfig("gesso.corante"));
+                    configGconsumoCorante = Number(await obterConfig("gesso.consumoCorante"));
+                    configGprecoBase = Number(await obterConfig("gesso.precoBase"));
 
                     // JESMONITE
-                    configJpercentA = Number(await obterConfig("jesmonite.percentA")) || 0;
-                    configJpercentB = Number(await obterConfig("jesmonite.percentB")) || 0;
-                    configJprecoA = Number(await obterConfig("jesmonite.precoA")) || 0;
-                    configJprecoB = Number(await obterConfig("jesmonite.precoB")) || 0;
-                    configJfatorPerda = Number(await obterConfig("jesmonite.fatorPerda")) || 0;
-                    configJconsumoCorante = Number(await obterConfig("jesmonite.consumoCorante")) || 0;
-                    configJprecoCorante = Number(await obterConfig("jesmonite.precoCorante")) || 0;
+                    configJpercentA = Number(await obterConfig("jesmonite.percentA"));
+                    configJpercentB = Number(await obterConfig("jesmonite.percentB"));
+                    configJprecoA = Number(await obterConfig("jesmonite.precoA"));
+                    configJprecoB = Number(await obterConfig("jesmonite.precoB"));
+                    configJfatorPerda = Number(await obterConfig("jesmonite.fatorPerda"));
+                    configJconsumoCorante = Number(await obterConfig("jesmonite.consumoCorante"));
+                    configJprecoCorante = Number(await obterConfig("jesmonite.precoCorante"));
 
                     // MARGENS
-                    configMargemLucro = Number(await obterConfig("margem.lucro")) || 0;
-                    configMargemTrabalho = Number(await obterConfig("margem.trabalho")) || 0;
+                    configMargemLucro = Number(await obterConfig("margem.lucro"));
+                    configMargemTrabalho = Number(await obterConfig("margem.trabalho"));
+
+                    // Verificar se os valores são números válidos
+                    const valores = [
+                        configCmoldes,
+                        configCcopos,
+                        configCcorante,
+                        configCaroma,
+                        configCconsumoCorante,
+                        configCconsumoAroma,
+                        configGcorante,
+                        configGconsumoCorante,
+                        configGprecoBase,
+                        configJpercentA,
+                        configJpercentB,
+                        configJprecoA,
+                        configJprecoB,
+                        configJfatorPerda,
+                        configJconsumoCorante,
+                        configJprecoCorante,
+                        configMargemLucro,
+                        configMargemTrabalho
+                    ];
+
+                    if (!valores.every(Number.isFinite)) {
+                        throw new Error("Uma ou mais configurações não são números válidos.");
+                    }
 
                     configuracoesCarregadas = true;
 
                     console.log("Configurações carregadas com sucesso.");
 
-                    console.log({
+                    console.table({
                         configCmoldes,
                         configCcopos,
                         configCcorante,
                         configCaroma,
+                        configCconsumoCorante,
+                        configCconsumoAroma,
+                        configGcorante,
+                        configGconsumoCorante,
                         configGprecoBase,
+                        configJpercentA,
+                        configJpercentB,
                         configJprecoA,
                         configJprecoB,
+                        configJfatorPerda,
+                        configJconsumoCorante,
                         configJprecoCorante,
                         configMargemLucro,
                         configMargemTrabalho
@@ -586,11 +646,17 @@
 
                 } catch (erro) {
 
+                    configuracoesCarregadas = false;
+
                     console.error("Erro ao carregar configurações:", erro);
 
-                    alert("Não foi possível carregar as configurações. Verifica a consola.");
+                    alert(
+                        "Não foi possível carregar as configurações.\n\n" +
+                        "Verifica o ficheiro config.js e o caminho de configs.txt."
+                    );
 
                 }
+
             }
 
             /* ================================= */
@@ -600,6 +666,7 @@
             await carregarConfiguracoes();
 
         </script>
+
 
     </body>
 </html>
