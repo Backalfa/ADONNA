@@ -1,317 +1,607 @@
 <!DOCTYPE html>
 <html lang="pt">
-<head>
-
-<meta charset="UTF-8">
-<title>Calculos A Donna</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-body{
-    background:#f6f3ef;
-}
-
-.container{
-    width:90%;
-    max-width:500px;
-    margin:30px auto;
-}
-
-h1{
-    text-align:center;
-    margin-bottom:20px;
-}
-
-.box{
-    background:#fff;
-    border-radius:20px;
-    padding:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-    margin-bottom:15px;
-}
+    <head>
+
+        <meta charset="UTF-8">
+        <title>Calculos A Donna</title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+        <style>
+
+            *{
+                margin:0;
+                padding:0;
+                box-sizing:border-box;
+                font-family:'Poppins',sans-serif;
+            }
+
+            body{
+                background:#f6f3ef;
+            }
+
+            .container{
+                width:90%;
+                max-width:500px;
+                margin:30px auto;
+            }
+
+            h1{
+                text-align:center;
+                margin-bottom:20px;
+            }
+
+            .box{
+                background:#fff;
+                border-radius:20px;
+                padding:20px;
+                box-shadow:0 10px 25px rgba(0,0,0,.08);
+                margin-bottom:15px;
+            }
+
+            .hidden{
+                display:none;
+            }
+
+            label{
+                font-weight:500;
+            }
+
+            input[type="number"]{
+                width:100%;
+                padding:12px;
+                border-radius:12px;
+                border:1px solid #ddd;
+                margin-top:8px;
+                margin-bottom:12px;
+                font-size:15px;
+            }
+
+            input[type="txt"]{
+                width:100%;
+                padding:12px;
+                border-radius:12px;
+                border:1px solid #ddd;
+                margin-top:8px;
+                margin-bottom:12px;
+                font-size:15px;
+            }
 
-.hidden{
-    display:none;
-}
+            button{
+                width:100%;
+                padding:15px;
+                border:none;
+                border-radius:15px;
+                font-size:16px;
+                cursor:pointer;
+                margin-top:10px;
+            }
 
-label{
-    font-weight:500;
-}
+            .btn-calc{
+                background:#A67C52;
+                color:white;
+            }
 
-input[type="number"]{
-    width:100%;
-    padding:12px;
-    border-radius:12px;
-    border:1px solid #ddd;
-    margin-top:8px;
-    margin-bottom:12px;
-    font-size:15px;
-}
+            .btn-back{
+                background:#444;
+                color:white;
+            }
 
-button{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:15px;
-    font-size:16px;
-    cursor:pointer;
-    margin-top:10px;
-}
+            .section-title{
+                font-size:16px;
+                font-weight:600;
+                margin-bottom:10px;
+            }
 
-.btn-calc{
-    background:#A67C52;
-    color:white;
-}
+            .result{
+                text-align:center;
+                font-size:18px;
+                font-weight:600;
+                margin-top:10px;
+            }
 
-.btn-back{
-    background:#444;
-    color:white;
-}
+            .small{
+                text-align:center;
+                color:#777;
+                font-size:13px;
+            }
 
-.section-title{
-    font-size:16px;
-    font-weight:600;
-    margin-bottom:10px;
-}
+        </style>
 
-.result{
-    text-align:center;
-    font-size:18px;
-    font-weight:600;
-    margin-top:10px;
-}
+    </head>
 
-.small{
-    text-align:center;
-    color:#777;
-    font-size:13px;
-}
+    <body>
 
-</style>
+        <div class="container">
 
-</head>
+            <h1>⚙ Cálculos Produção</h1>
 
-<body>
+            <!-- ================= MATERIALS ================= -->
+            <div class="box">
 
-<div class="container">
+                <div class="section-title">Selecione os materiais</div>
 
-<h1>⚙ Cálculos Produção</h1>
+                <label><input type="checkbox" id="chkCera"> Cera</label><br>
+                <label><input type="checkbox" id="chkJes"> Jesmonite</label><br>
+                <label><input type="checkbox" id="chkGesso"> Gesso</label>
 
-<!-- ================= MATERIALS ================= -->
-<div class="box">
+            </div>
 
-    <div class="section-title">Selecione os materiais</div>
+            <!-- ================= CERA ================= -->
+            <div id="boxCera" class="box hidden">
 
-    <label><input type="checkbox" id="chkCera"> Cera</label><br>
-    <label><input type="checkbox" id="chkJes"> Jesmonite</label><br>
-    <label><input type="checkbox" id="chkGesso"> Gesso</label>
+                <div class="section-title">Cera</div>
 
-</div>
+                <label>Tipo</label><br>
+                <label><input type="radio" name="tipoCera" value="moldes"> Moldes</label>
+                <label><input type="radio" name="tipoCera" value="copos"> Copos</label>
 
-<!-- ================= CERA ================= -->
-<div id="boxCera" class="box hidden">
+                <label>Quantidade (g)</label>
+                <input type="number" id="qCera">
 
-    <div class="section-title">Cera</div>
+                <label>Corante</label><br>
+                <label><input type="radio" name="coranteCera" value="sim"> Sim</label>
+                <label><input type="radio" name="coranteCera" value="nao" checked> Não</label>
 
-    <label>Tipo</label><br>
-    <label><input type="radio" name="tipoCera" value="moldes"> Moldes</label>
-    <label><input type="radio" name="tipoCera" value="copos"> Copos</label>
+            </div>
 
-    <label>Quantidade (g)</label>
-    <input type="number" id="qCera">
+            <!-- ================= JESMONITE ================= -->
+            <div id="boxJes" class="box hidden">
 
-    <label>Corante</label><br>
-    <label><input type="radio" name="coranteCera" value="sim"> Sim</label>
-    <label><input type="radio" name="coranteCera" value="nao" checked> Não</label>
+                <div class="section-title">Jesmonite</div>
 
-</div>
+                <label>Peso (g)</label>
+                <input type="number" id="pesoJes">
 
-<!-- ================= JESMONITE ================= -->
-<div id="boxJes" class="box hidden">
+                <small>Inclui sempre corante</small>
 
-    <div class="section-title">Jesmonite</div>
+            </div>
 
-    <label>Peso (g)</label>
-    <input type="number" id="pesoJes">
+            <!-- ================= GESSO ================= -->
+            <div id="boxGesso" class="box hidden">
 
-    <small>Inclui sempre corante</small>
+                <div class="section-title">Gesso</div>
 
-</div>
+                <label>Peso (g)</label>
+                <input type="number" id="pesoGesso">
 
-<!-- ================= GESSO ================= -->
-<div id="boxGesso" class="box hidden">
+                <label>Corante</label><br>
+                <label><input type="radio" name="coranteGesso" value="sim"> Sim</label>
+                <label><input type="radio" name="coranteGesso" value="nao" checked> Não</label>
 
-    <div class="section-title">Gesso</div>
+            </div>
 
-    <label>Peso (g)</label>
-    <input type="number" id="pesoGesso">
+            <!-- ================= FINAL ================= -->
+            <div id="boxFinal" class="box hidden">
 
-    <label>Corante</label><br>
-    <label><input type="radio" name="coranteGesso" value="sim"> Sim</label>
-    <label><input type="radio" name="coranteGesso" value="nao" checked> Não</label>
+                <div class="section-title">Finalização</div>
 
-</div>
+                <label>Recipiente (€)</label>
+                <input type="number" id="precoRecipiente">
 
-<!-- ================= FINAL ================= -->
-<div id="boxFinal" class="box hidden">
+                <label>Caixa (€)</label>
+                <input type="number" id="precoCaixa">
 
-    <div class="section-title">Finalização</div>
+                <label>Extras (€)</label>
+                <input type="number" id="precoExtras">
 
-    <label>Recipiente (€)</label>
-    <input type="number" id="precoRecipiente">
+                <label>Envio (€)</label>
+                <input type="number" id="custoEnvio">
 
-    <label>Caixa (€)</label>
-    <input type="number" id="precoCaixa">
+                <button class="btn-calc" id="btnCalcular">CALCULAR</button>
 
-    <label>Extras (€)</label>
-    <input type="number" id="precoExtras">
+                <div class="result" id="resultado">Total: € 0.00</div>
 
-    <label>Envio (€)</label>
-    <input type="number" id="custoEnvio">
+                <div class="result" id="resultado65">65% € 0.00</div>
 
-    <button class="btn-calc" onclick="calcularTotal()">CALCULAR</button>
+                <div class="small" id="detalhe">Escolhe os materiais e calcula</div>
 
-    <div class="result" id="resultado">Total: € 0.00</div>
+                <label><input type="checkbox" id="chkenviar"> Whatsapp</label>
 
-    <div class="result" id="resultado65">65% € 0.00</div>
+                <div id="boxenviar" class="box hidden">
 
-    <div class="small" id="detalhe">Escolhe os materiais e calcula</div>
+                    <div class="result" id="resultadofinal">Total: € 0.00</div>
+                    
+                    <label>Margem Final</label>
+                    <input type="number" id="margemfinal">
 
-</div>
+                    <button class="btn-calc" id="btnCalcularFinal">CALCULAR</button>
+                    
+                    <label>Nome Produto</label>
+                    <input type="text" id="nomeproduto" placeholder="Nome do produto">
 
-<!-- ================= VOLTAR ================= -->
-<div class="box">
+                    <button class="btn-back" onclick="send()" id="btnEnviar">
+                        Enviar →
+                    </button>
 
-    <button class="btn-back" onclick="history.back()">
-        ← Voltar
-    </button>
+                </div>
 
-</div>
+            </div>
 
-</div>
+            <!-- ================= VOLTAR ================= -->
+            <div class="box">
 
-<script>
+                <button class="btn-back" onclick="history.back()">
+                    ← Voltar
+                </button>
 
-/* ================= TOGGLE ================= */
+            </div>
 
-function toggleBox(chk, id){
-    const box = document.getElementById(id);
-    box.classList.toggle("hidden", !chk.checked);
-    mostrarFinal();
-}
+        </div>
 
-function mostrarFinal(){
-    const final = document.getElementById("boxFinal");
-    final.classList.toggle("hidden", !(chkCera.checked || chkJes.checked || chkGesso.checked));
-}
 
-chkCera.onchange = () => toggleBox(chkCera,"boxCera");
-chkJes.onchange = () => toggleBox(chkJes,"boxJes");
-chkGesso.onchange = () => toggleBox(chkGesso,"boxGesso");
+        <script type="module">
 
-/* ================= ENGINE ================= */
 
-function calcularTotal(){
 
-    let total = 0;
+            import { obterConfig } from "../js/config.js";
 
-    if(chkCera.checked) total += calcCera();
-    if(chkJes.checked) total += calcJesmonite();
-    if(chkGesso.checked) total += calcGesso();
+            /* ================================= */
+            /* ELEMENTOS HTML */
+            /* ================================= */
 
-    total += getFinal();
+            const chkCera = document.getElementById("chkCera");
+            const chkJes = document.getElementById("chkJes");
+            const chkGesso = document.getElementById("chkGesso");
 
-    total *= 1.25;
+            const qCera = document.getElementById("qCera");
+            const pesoJes = document.getElementById("pesoJes");
+            const pesoGesso = document.getElementById("pesoGesso");
 
-    total65 = total * 1.65;
+            const precoRecipiente = document.getElementById("precoRecipiente");
+            const precoCaixa = document.getElementById("precoCaixa");
+            const precoExtras = document.getElementById("precoExtras");
+            const custoEnvio = document.getElementById("custoEnvio");
 
-    document.getElementById("resultado").innerText =
-        "Total: € " + total.toFixed(2);
+            const btnCalcular = document.getElementById("btnCalcular");
 
-    document.getElementById("resultado65").innerText =
-        "Total (65%): € " + total65.toFixed(2);
-}
+            const resultado = document.getElementById("resultado");
+            const resultado65 = document.getElementById("resultado65");
 
-/* ================= CERA ================= */
+            /* ================================= */
+            /* CONFIGURAÇÕES */
+            /* ================================= */
 
-function calcCera(){
+            let configCmoldes = 0;
+            let configCcopos = 0;
+            let configCcorante = 0;
+            let configCaroma = 0;
+            let configCconsumoCorante = 0;
+            let configCconsumoAroma = 0;
 
-    const q = parseFloat(qCera.value) || 0;
-    const tipo = document.querySelector("input[name='tipoCera']:checked");
+            let configGcorante = 0;
+            let configGconsumoCorante = 0;
+            let configGprecoBase = 0;
 
-    let total = 0;
+            let configJpercentA = 0;
+            let configJpercentB = 0;
+            let configJprecoA = 0;
+            let configJprecoB = 0;
+            let configJfatorPerda = 0;
+            let configJconsumoCorante = 0;
+            let configJprecoCorante = 0;
 
-    if(tipo && tipo.value === "moldes"){
-        total += (q * 10) / 1000;
-    } else {
-        total += (q * 10) / 1000;
-    }
+            let configMargemLucro = 0;
+            let configMargemTrabalho = 0;
 
-    const cor = document.querySelector("input[name='coranteCera']:checked");
+            let configuracoesCarregadas = false;
 
-    if(cor && cor.value === "sim"){
-        total += (q * 0.02) * 0.2213;
-    }
+            /* ================================= */
+            /* TOGGLE */
+            /* ================================= */
 
-    total += ((q * 0.02) * 25.11) / 100;
+            function toggleBox(chk, id) {
 
-    return total;
-}
+                const box = document.getElementById(id);
 
-/* ================= JESMONITE ================= */
+                if (!box || !chk) return;
 
-function calcJesmonite(){
+                box.classList.toggle("hidden", !chk.checked);
 
-    const peso = parseFloat(pesoJes.value) || 0;
+                mostrarFinal();
+            }
 
-    return (
-        ((peso * 1.05) * 0.714) * 0.009048 +
-        ((peso * 1.05) * 0.286) * 0.02262 +
-        (peso * 0.02) * 0.0691
-    );
-}
+            function mostrarFinal() {
 
-/* ================= GESSO ================= */
+                const final = document.getElementById("boxFinal");
 
-function calcGesso(){
+                if (!final) return;
 
-    const peso = parseFloat(pesoGesso.value) || 0;
+                final.classList.toggle(
+                    "hidden",
+                    !(chkCera.checked || chkJes.checked || chkGesso.checked)
+                );
+            }
 
-    let total = peso * 0.0061;
+            chkCera?.addEventListener("change", () => toggleBox(chkCera, "boxCera"));
+            chkJes?.addEventListener("change", () => toggleBox(chkJes, "boxJes"));
+            chkGesso?.addEventListener("change", () => toggleBox(chkGesso, "boxGesso"));
+            chkenviar?.addEventListener("change", () => toggleBox(chkenviar, "boxenviar"));
 
-    const cor = document.querySelector("input[name='coranteGesso']:checked");
+            /* ================================= */
+            /* ENGINE */
+            /* ================================= */
 
-    if(cor && cor.value === "sim"){
-        total += (peso * 0.02) * 0.0691;
-    }
+            btnCalcular?.addEventListener("click", calcularTotal);
 
-    return total;
-}
+            function calcularTotal() {
 
-/* ================= FINAL ================= */
+                if (!configuracoesCarregadas) {
+                    alert("As configurações ainda estão a carregar.");
+                    return;
+                }
 
-function getFinal(){
+                let total = 0;
 
-    return (
-        (parseFloat(precoRecipiente.value) || 0) +
-        (parseFloat(precoCaixa.value) || 0) +
-        (parseFloat(precoExtras.value) || 0) +
-        (parseFloat(custoEnvio.value) || 0)
-    );
-}
+                if (chkCera.checked) total += calcCera();
 
-</script>
+                if (chkJes.checked) total += calcJesmonite();
 
-</body>
+                if (chkGesso.checked) total += calcGesso();
+
+                total += getFinal();
+
+                // Margem de trabalho
+                total *= (1 + configMargemTrabalho / 100);
+
+                // Margem de lucro
+                const total65 = total * (1 + configMargemLucro / 100);
+
+                resultado.innerText = "Total: € " + total.toFixed(2);
+
+                resultado65.innerText =
+                    "Total (" + configMargemLucro + "%): € " + total65.toFixed(2);
+            }
+
+            /* ================================= */
+            /* CERA */
+            /* ================================= */
+
+            function calcCera() {
+
+                const q = parseFloat(qCera.value) || 0;
+
+                const tipo = document.querySelector("input[name='tipoCera']:checked");
+
+                let total = 0;
+
+                if (tipo && tipo.value === "moldes") {
+
+                    total += (q * configCmoldes) / 1000;
+
+                } else {
+
+                    total += (q * configCcopos) / 1000;
+
+                }
+
+                const cor = document.querySelector("input[name='coranteCera']:checked");
+
+                if (cor && cor.value === "sim") {
+
+                    total += (q * configCconsumoCorante) * configCcorante;
+
+                }
+
+                total += ((q * configCconsumoAroma) * configCaroma) / 100;
+
+                return total;
+            }
+
+            /* ================================= */
+            /* JESMONITE */
+            /* ================================= */
+
+            function calcJesmonite() {
+
+                const peso = parseFloat(pesoJes.value) || 0;
+
+                return (
+
+                    ((peso * configJfatorPerda) * configJpercentA) * configJprecoA +
+
+                    ((peso * configJfatorPerda) * configJpercentB) * configJprecoB +
+
+                    (peso * configJconsumoCorante) * configJprecoCorante
+
+                );
+            }
+
+            /* ================================= */
+            /* GESSO */
+            /* ================================= */
+
+            function calcGesso() {
+
+                const peso = parseFloat(pesoGesso.value) || 0;
+
+                let total = peso * configGprecoBase;
+
+                const cor = document.querySelector("input[name='coranteGesso']:checked");
+
+                if (cor && cor.value === "sim") {
+
+                    total += (peso * configGconsumoCorante) * configGcorante;
+
+                }
+
+                return total;
+            }
+
+            /* ================================= */
+            /* FINAL */
+            /* ================================= */
+
+            function getFinal() {
+
+                return (
+
+                    (parseFloat(precoRecipiente.value) || 0) +
+
+                    (parseFloat(precoCaixa.value) || 0) +
+
+                    (parseFloat(precoExtras.value) || 0) +
+
+                    (parseFloat(custoEnvio.value) || 0)
+
+                );
+            }
+
+            /* ================================= */
+            /* CALCULAR MARGEM FINAL */
+            /* ================================= */
+
+            const btnCalcularFinal = document.getElementById("btnCalcularFinal");
+
+            btnCalcularFinal.addEventListener("click", calcularMargemFinal);
+
+            function calcularMargemFinal() {
+
+                // Obter o valor do resultado original
+                const textoResultado = document.getElementById("resultado").innerText;
+
+                // Extrair o valor numérico
+                const valorOriginal = parseFloat(
+                    textoResultado.replace(",", ".").replace(/[^\d.-]/g, "")
+                ) || 0;
+
+                // Obter margem introduzida
+                const margem = parseFloat(document.getElementById("margemfinal").value) || 0;
+
+                // Aplicar margem
+                const totalFinal = valorOriginal * (1 + margem / 100);
+
+                // Mostrar resultado
+                document.getElementById("resultadofinal").innerText =
+                    "Total: € " + totalFinal.toFixed(2);
+            }
+
+
+            /* ================================= */
+            /* ENVIAR PARA WHATSAPP */
+            /* ================================= */
+
+            const btnEnviar = document.getElementById("btnEnviar");
+
+            btnEnviar.addEventListener("click", enviarWhatsApp);
+
+            function enviarWhatsApp() {
+
+                // Nome do produto
+                const nome = document.getElementById("nomeproduto").value.trim();
+
+                // Resultado final
+                const textoResultado = document.getElementById("resultadofinal").innerText;
+
+                const valor = parseFloat(
+                    textoResultado.replace(",", ".").replace(/[^\d.-]/g, "")
+                ) || 0;
+
+                // Margem de lucro
+                const margem = parseFloat(
+                    document.getElementById("margemfinal").value
+                ) || 0;
+
+                // Validar nome
+                if (!nome) {
+                    alert("Por favor, introduz o nome do produto.");
+                    return;
+                }
+
+                // Validar cálculo
+                if (valor <= 0) {
+                    alert("Por favor, calcula primeiro o valor final.");
+                    return;
+                }
+
+                // Construir mensagem
+                const mensagem =
+                    "Produto: " + nome + "\n" +
+                    "Valor final: " + valor.toFixed(2) + " €\n" +
+                    "Margem de lucro: " + margem + "%";
+
+                // Criar link WhatsApp
+                const telefone = "351968478386";
+
+                const link = "https://api.whatsapp.com/send?phone=" +
+                    telefone +
+                    "&text=" +
+                    encodeURIComponent(mensagem);
+
+                // Abrir WhatsApp
+                window.open(link, "_blank");
+            }
+
+
+            /* ================================= */
+            /* CARREGAR CONFIGURAÇÕES */
+            /* ================================= */
+
+            async function carregarConfiguracoes() {
+
+                try {
+
+                    // CERA
+                    configCmoldes = Number(await obterConfig("cera.moldes")) || 0;
+                    configCcopos = Number(await obterConfig("cera.copos")) || 0;
+                    configCcorante = Number(await obterConfig("cera.corante")) || 0;
+                    configCaroma = Number(await obterConfig("cera.aroma")) || 0;
+                    configCconsumoCorante = Number(await obterConfig("cera.consumoCorante")) || 0;
+                    configCconsumoAroma = Number(await obterConfig("cera.consumoAroma")) || 0;
+
+                    // GESSO
+                    configGcorante = Number(await obterConfig("gesso.corante")) || 0;
+                    configGconsumoCorante = Number(await obterConfig("gesso.consumoCorante")) || 0;
+                    configGprecoBase = Number(await obterConfig("gesso.precoBase")) || 0;
+
+                    // JESMONITE
+                    configJpercentA = Number(await obterConfig("jesmonite.percentA")) || 0;
+                    configJpercentB = Number(await obterConfig("jesmonite.percentB")) || 0;
+                    configJprecoA = Number(await obterConfig("jesmonite.precoA")) || 0;
+                    configJprecoB = Number(await obterConfig("jesmonite.precoB")) || 0;
+                    configJfatorPerda = Number(await obterConfig("jesmonite.fatorPerda")) || 0;
+                    configJconsumoCorante = Number(await obterConfig("jesmonite.consumoCorante")) || 0;
+                    configJprecoCorante = Number(await obterConfig("jesmonite.precoCorante")) || 0;
+
+                    // MARGENS
+                    configMargemLucro = Number(await obterConfig("margem.lucro")) || 0;
+                    configMargemTrabalho = Number(await obterConfig("margem.trabalho")) || 0;
+
+                    configuracoesCarregadas = true;
+
+                    console.log("Configurações carregadas com sucesso.");
+
+                    console.log({
+                        configCmoldes,
+                        configCcopos,
+                        configCcorante,
+                        configCaroma,
+                        configGprecoBase,
+                        configJprecoA,
+                        configJprecoB,
+                        configJprecoCorante,
+                        configMargemLucro,
+                        configMargemTrabalho
+                    });
+
+                } catch (erro) {
+
+                    console.error("Erro ao carregar configurações:", erro);
+
+                    alert("Não foi possível carregar as configurações. Verifica a consola.");
+
+                }
+            }
+
+            /* ================================= */
+            /* INICIAR */
+            /* ================================= */
+
+            await carregarConfiguracoes();
+
+        </script>
+
+    </body>
 </html>

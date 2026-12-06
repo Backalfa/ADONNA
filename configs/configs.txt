@@ -65,5 +65,8 @@
     "perdaSilicone": 10
     },
 
-    "margemLucro": 65
+    "margem": {
+    "lucro": 65,
+    "trabalho": 25
+    }
 }
